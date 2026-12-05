@@ -188,3 +188,9 @@ img{max-width:100%;height:auto;}
   .hero h1{font-size:27px;}
   .chip{font-size:12px;padding:4px 9px;}
 }
+.cv-btn{display:inline-block;margin:10px 0 0 10px;padding:4px 14px;border:1px solid var(--green);background:var(--green);color:#fff;font-size:13px;font-weight:600;border-radius:var(--radius);text-decoration:none;}
+.cv-btn:hover{filter:brightness(0.92);}
+.t-note{font-size:13.5px;color:var(--ink-soft);margin:6px 0 4px;}
+@media (max-width:600px){.cv-btn{margin:10px 0 0 0;}}
+@media print{.cv-btn{display:none;}}
+.hero .meta{margin-top:12px;}
