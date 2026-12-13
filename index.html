@@ -55,7 +55,7 @@
         <p class="t-note">DocuDrop è un gestionale per pratiche immobiliari: i clienti mandano documenti e informazioni su WhatsApp e il sistema, con l'aiuto di modelli AI, compila da solo i dati che prima venivano inseriti a mano.</p>
         <ul>
           <li>Ho sviluppato in C# e .NET su DocuDrop e ho integrato modelli AI (OpenAI, Anthropic, Azure AI) per creare in automatico anagrafiche di persone e società, immobili, pratiche e controlli antiriciclaggio partendo dai messaggi WhatsApp</li>
-          <li>Ho modificato gli Handler delle API e creato una Azure Function per collegare il backend a n8n</li>
+          <li>Ho modificato gli Handler delle API e creato una Azure Function per collegare il backend a n8n, con una pipeline su Azure Pipelines che testa le API e le pubblica su Azure</li>
           <li>Con l'automazione WhatsApp (DocuDrop e Humex) l'inserimento di una pratica è passato da 20-60 minuti a 2-5 minuti (stima)</li>
           <li>Ho creato da zero più di 40 flussi n8n su circa 3 progetti e ho collegato assistenti vocali AI con Vapi</li>
         </ul>
@@ -135,6 +135,9 @@
           <span class="chip">Microsoft Azure</span>
           <span class="chip">Azure Functions</span>
           <span class="chip">Azure DevOps</span>
+          <span class="chip">Azure Pipelines</span>
+          <span class="chip">GitHub Actions (CI/CD)</span>
+          <span class="chip">pytest</span>
           <span class="chip">Git / GitHub</span>
           <span class="chip">Docker</span>
           <span class="chip">Visual Studio</span>
@@ -253,20 +256,20 @@
 
       <div class="proj-card">
         <h4><a href="https://github.com/Riccardorossi23/F1" target="_blank" rel="noopener">F1 - Gestionale biglietti</a> <span class="lang-dot">Node.js, Express, MySQL, Docker</span></h4>
-        <p>Ho sviluppato da solo un sito per vendere i biglietti dei Gran Premi: registrazione, acquisto, area admin e dashboard con le classifiche. Il backend ha 15 endpoint REST in Express e 9 tabelle MySQL; i dati del campionato arrivano dall'API Jolpica-F1 e tutto si avvia con Docker Compose.</p>
-        <div class="proj-links"><a href="https://github.com/Riccardorossi23/F1" target="_blank" rel="noopener">Codice</a><a href="https://f1-rossi.onrender.com" target="_blank" rel="noopener" title="Hosting gratuito: la prima apertura può richiedere 30 secondi">Demo (primo avvio ~30 s)</a></div>
+        <p>Ho sviluppato da solo un sito per vendere i biglietti dei Gran Premi: registrazione, acquisto, area admin e dashboard con le classifiche. Il backend ha 15 endpoint REST in Express e 9 tabelle MySQL; i dati del campionato arrivano dall'API Jolpica-F1 e tutto si avvia con Docker Compose. A ogni push una pipeline CI su GitHub Actions costruisce l'immagine Docker, avvia app e database e prova le API.</p>
+        <div class="proj-links"><a href="https://github.com/Riccardorossi23/F1" target="_blank" rel="noopener">Codice</a><a href="https://github.com/Riccardorossi23/F1/actions" target="_blank" rel="noopener">Test (CI)</a><a href="https://f1-rossi.onrender.com" target="_blank" rel="noopener" title="Hosting gratuito: la prima apertura può richiedere 30 secondi">Demo (primo avvio ~30 s)</a></div>
       </div>
 
       <div class="proj-card">
         <h4><a href="https://github.com/Riccardorossi23/python-db-sql-project" target="_blank" rel="noopener">Analisi vendite SQL + Python</a> <span class="lang-dot">Flask, PostgreSQL, Pandas</span></h4>
-        <p>Un piccolo database di e-commerce (4 tabelle) con le sue query SQL e una dashboard web in Flask e Pandas che mostra utenti per paese, vendite totali, spesa per cliente e prodotti più venduti.</p>
-        <div class="proj-links"><a href="https://github.com/Riccardorossi23/python-db-sql-project" target="_blank" rel="noopener">Codice</a><a href="https://python-db-sql-project.onrender.com" target="_blank" rel="noopener" title="Hosting gratuito: la prima apertura può richiedere 30 secondi">Demo (primo avvio ~30 s)</a></div>
+        <p>Un piccolo database di e-commerce (4 tabelle) con le sue query SQL, una dashboard web in Flask e Pandas e delle API JSON (<code>/api/report</code>) che espongono le stesse analisi: utenti per paese, vendite totali, spesa per cliente, prodotti più venduti, ranking clienti. Ogni push avvia la CI su GitHub Actions, che lancia un database PostgreSQL vero e controlla dashboard e API con 11 test pytest.</p>
+        <div class="proj-links"><a href="https://github.com/Riccardorossi23/python-db-sql-project" target="_blank" rel="noopener">Codice</a><a href="https://github.com/Riccardorossi23/python-db-sql-project/actions" target="_blank" rel="noopener">Test (CI)</a><a href="https://python-db-sql-project.onrender.com" target="_blank" rel="noopener" title="Hosting gratuito: la prima apertura può richiedere 30 secondi">Demo (primo avvio ~30 s)</a></div>
       </div>
 
       <div class="proj-card">
         <h4><a href="https://github.com/Riccardorossi23/Treasure_maze" target="_blank" rel="noopener">Treasure Maze</a> <span class="lang-dot">Python, TensorFlow, OpenCV</span></h4>
-        <p>Progetto universitario di gruppo: un agente che legge un labirinto da un'immagine. Una CNN addestrata su oltre 3.000 immagini di celle 28×28 le classifica in 7 classi, poi A* e Uniform Cost Search cercano il percorso e se ne confrontano tempi e costi. Mi sono occupato della CNN e del suo addestramento: 14 epoche con EarlyStopping su val_loss e accuratezza del 100% sul 20% di dati tenuti per la validazione, con le loss di addestramento e validazione che scendono insieme. Le immagini sono generate e quindi abbastanza regolari: il passo successivo sarebbe provarla su labirinti fotografati o disegnati a mano. La parte più difficile è stata trovare il numero di epoche giusto per evitare sia overfitting sia underfitting.</p>
-        <div class="proj-links"><a href="https://github.com/Riccardorossi23/Treasure_maze" target="_blank" rel="noopener">Codice</a></div>
+        <p>Progetto universitario di gruppo: un agente che legge un labirinto da un'immagine. Una CNN addestrata su oltre 3.000 immagini di celle 28×28 le classifica in 7 classi, poi A* e Uniform Cost Search cercano il percorso e se ne confrontano tempi e costi. Mi sono occupato della CNN e del suo addestramento: 14 epoche con EarlyStopping su val_loss e accuratezza del 100% sul 20% di dati tenuti per la validazione, con le loss di addestramento e validazione che scendono insieme. Le immagini sono generate e quindi abbastanza regolari: il passo successivo sarebbe provarla su labirinti fotografati o disegnati a mano. La parte più difficile è stata trovare il numero di epoche giusto per evitare sia overfitting sia underfitting. Ho aggiunto anche una CI su GitHub Actions: 21 test su A* e UCS e un controllo che riaddestra la rete a ogni push e fallisce se l'accuratezza scende sotto il 97%.</p>
+        <div class="proj-links"><a href="https://github.com/Riccardorossi23/Treasure_maze" target="_blank" rel="noopener">Codice</a><a href="https://github.com/Riccardorossi23/Treasure_maze/actions" target="_blank" rel="noopener">Test (CI)</a></div>
       </div>
 
     </div>
